@@ -30,7 +30,8 @@ In the Homebridge **Terminal**:
 cd /var/lib/homebridge && npm install github:phevenAm/homebridge-matter-unlock
 ```
 
-Restart Homebridge, open the plugin's **Plugin Config** once, then restart again.
+Then open **Matter Unlock → Plugin Config** once, which switches it on, and restart Homebridge.
+
 To update later, run the same command and restart.
 
 ## Add your devices
