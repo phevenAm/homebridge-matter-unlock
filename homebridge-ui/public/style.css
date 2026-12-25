@@ -1,0 +1,65 @@
+/* Colours come from Homebridge's own theme, so this follows light, dark and custom looks. */
+.unlock {
+  --line: color-mix(in srgb, currentColor 16%, transparent);
+  --soft: color-mix(in srgb, currentColor 5%, transparent);
+  --quiet: color-mix(in srgb, currentColor 72%, transparent);
+  --live: #2e9e5b;
+  --bad: #d5473d;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: .25rem .25rem 1rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.unlock [hidden] { display: none !important; }
+#content { display: flex; flex-direction: column; gap: 2rem; }
+#content.empty .add { order: -1; }
+.unlock h2 { font-size: 1.2rem; font-weight: 650; margin: 0 0 .5rem; }
+.unlock h3 { font-size: 1.05rem; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+.unlock p { margin: 0 0 .5rem; }
+.unlock .hint { color: var(--quiet); font-size: .925rem; }
+.unlock .hint p:last-child, .unlock .hint ol { margin-bottom: 0; }
+.unlock .hint ol { padding-left: 1.25rem; margin-bottom: .5rem; }
+
+.unlock .card {
+  display: block;
+  color: inherit;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: .75rem;
+}
+.unlock .notice { padding: 1rem; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); }
+
+.unlock .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin-bottom: .5rem; }
+.unlock .actions { display: flex; gap: 1.25rem; }
+.unlock .facts { color: var(--quiet); font-size: .875rem; margin: .125rem 0 0; }
+.unlock .facts .live { color: var(--live); font-weight: 600; }
+.unlock .facts .gone { color: var(--bad); font-weight: 600; }
+
+.unlock .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .75rem; }
+.unlock .fields .wide { grid-column: 1 / -1; }
+.unlock label, .unlock legend { font-size: .925rem; font-weight: 500; margin: 0 0 .25rem; float: none; width: auto; }
+.unlock select, .unlock input:not([type=checkbox]) { min-height: 44px; font-size: 1rem; width: 100%; }
+.unlock .btn { min-height: 44px; }
+.unlock .link { background: none; border: 0; padding: 0; min-height: 44px; color: inherit; text-decoration: underline; text-underline-offset: 3px; font-size: .925rem; }
+.unlock :focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+
+.unlock .channel { border-top: 1px solid var(--line); }
+.unlock .channel > summary { cursor: pointer; padding: .75rem 0; min-height: 44px; }
+.unlock .channel > summary strong { font-weight: 600; }
+.unlock .channel > summary span { color: var(--quiet); font-size: .925rem; }
+.unlock .channel-body { padding: 0 0 1rem; display: grid; gap: 1rem; }
+.unlock fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.unlock .tick { display: flex; align-items: center; gap: .625rem; min-height: 44px; margin: 0; font-weight: 400; font-size: 1rem; cursor: pointer; }
+.unlock .tick input { width: 1.25rem; height: 1.25rem; flex: none; margin: 0; }
+.unlock .more { border-top: 1px solid var(--line); padding-top: .5rem; display: grid; }
+
+.unlock .code-row { display: flex; gap: .5rem; }
+.unlock .code-row input { flex: 1; min-width: 0; letter-spacing: .04em; }
+.unlock .status { margin: .5rem 0; }
+.unlock .status:empty { margin: 0; height: .75rem; }
+.unlock .status.bad { color: var(--bad); }
+.unlock .status.good { color: var(--live); }
+.unlock .rename { display: flex; gap: .5rem; flex: 1; }

@@ -1,0 +1,72 @@
+import { h, choice, tick } from './dom.js';
+import { deviceHeader } from './deviceHeader.js';
+
+const TURN = [['brightness', 'Brightness'], ['warmth', 'Warm to cool'], ['none', 'Nothing']];
+const SPEED = [[2, 'Slow'], [4, 'Medium'], [8, 'Fast']];
+const PRESS = [['toggle', 'On / off'], ['on', 'Turn on'], ['off', 'Turn off'], ['none', 'Nothing']];
+const HOLD = [['none', 'Nothing'], ['brighter', 'Get brighter'], ['dimmer', 'Get dimmer']];
+
+/** Which channels you've opened, so they stay open when the page updates. */
+const open = new Set();
+
+export function remoteCard(device, lights, tools) {
+  const { head, facts } = deviceHeader(device, tools);
+  const { save } = tools;
+  const hasWheel = device.controls.some((control) => control.up !== undefined);
+  const setDevice = (key) => (value) => save('updateDevice', { deviceId: device.id, changes: { [key]: value } }, 'Saved');
+
+  const card = h('article', { class: 'card', 'aria-labelledby': `device-${device.id}-name` },
+    head,
+    device.controls.map((control) => channel(device, control, lights, tools)),
+    h('div', { class: 'more' },
+      tick({ id: `home-${device.id}`, label: 'Show its buttons in Apple Home', checked: device.showInHome, onChange: setDevice('showInHome') }),
+      hasWheel && device.showInHome && tick({
+        id: `turns-${device.id}`, label: 'Also show turning up and down as buttons', checked: device.showTurnsInHome, onChange: setDevice('showTurnsInHome'),
+      })));
+  return { card, facts };
+}
+
+function channel(device, control, lights, { save }) {
+  const id = `${device.id}-${control.id}`;
+  const { setup } = control;
+  const isWheel = control.up !== undefined;
+  const set = (changes) => save('updateControl', { deviceId: device.id, controlId: control.id, changes }, 'Saved');
+  const isChosen = (light) => setup.lights.some((l) => l.deviceId === light.deviceId && l.endpoint === light.endpoint);
+
+  const lightPicker = h('fieldset', {},
+    h('legend', {}, 'Lights it controls'),
+    lights.length
+      ? lights.map((light) => tick({
+        id: `${id}-light-${light.deviceId}-${light.endpoint}`,
+        label: light.name,
+        checked: isChosen(light),
+        onChange: (checked) => {
+          const others = setup.lights.filter((l) => !(l.deviceId === light.deviceId && l.endpoint === light.endpoint));
+          const { deviceId, endpoint } = light;
+          set({ lights: checked ? [...others, { deviceId, endpoint }] : others });
+        },
+      }))
+      : h('p', { class: 'hint' }, 'Add a light below first.'));
+
+  const details = h('details', {
+    class: 'channel',
+    open: open.has(id),
+    ontoggle: () => (details.open ? open.add(id) : open.delete(id)),
+  },
+  h('summary', { id: `${id}-summary` }, h('strong', {}, control.name), ' ', h('span', {}, summary(lights.filter(isChosen)))),
+  h('div', { class: 'channel-body' },
+    lightPicker,
+    h('div', { class: 'fields' },
+      isWheel && choice({ id: `${id}-turn`, label: 'Turning changes', options: TURN, value: setup.turn, onChange: (turn) => set({ turn }) }),
+      isWheel && setup.turn !== 'none' && choice({ id: `${id}-step`, label: 'Speed', options: SPEED, value: setup.step, onChange: (step) => set({ step: Number(step) }) }),
+      choice({ id: `${id}-press`, label: 'Pressing', options: PRESS, value: setup.press, onChange: (press) => set({ press }) }),
+      control.canHold && choice({ id: `${id}-hold`, label: 'Holding', options: HOLD, value: setup.hold, onChange: (hold) => set({ hold }) }))));
+  return details;
+}
+
+function summary(chosen) {
+  if (chosen.length === 0) {
+    return 'No lights yet';
+  }
+  return chosen.length <= 2 ? chosen.map((light) => light.name).join(' and ') : `${chosen.length} lights`;
+}

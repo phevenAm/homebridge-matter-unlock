@@ -1,0 +1,41 @@
+<link rel="stylesheet" href="style.css">
+
+<main class="unlock">
+  <p id="notice" class="notice" role="status" hidden></p>
+
+  <div id="content" hidden>
+    <section aria-labelledby="remotes-title">
+      <h2 id="remotes-title">Remotes</h2>
+      <div id="remotes"></div>
+    </section>
+
+    <section aria-labelledby="lights-title">
+      <h2 id="lights-title">Lights when the power comes back</h2>
+      <p class="hint">What each one does after a power cut, or after it's switched off and on at the wall. It's saved on the bulb itself.</p>
+      <div id="lights"></div>
+    </section>
+
+    <section class="add" aria-labelledby="add-title">
+      <h2 id="add-title">Add a device</h2>
+      <form id="add" class="card" novalidate>
+        <label for="code">Setup code from the Home app</label>
+        <div class="code-row">
+          <input id="code" class="form-control" inputmode="numeric" autocomplete="off" placeholder="1234-567-8901" aria-describedby="add-status add-help">
+          <button id="add-button" class="btn btn-primary" type="submit">Add</button>
+        </div>
+        <p id="add-status" class="status" role="status"></p>
+        <div id="add-help" class="hint">
+          <p>To get the code, in the Home app on your iPhone:</p>
+          <ol>
+            <li>Open the light or remote, then its settings.</li>
+            <li>Scroll down and tap <strong>Turn On Pairing Mode</strong>.</li>
+            <li>Copy the code and paste it here.</li>
+          </ol>
+          <p>It stays in Apple Home as well. For a remote, press a button on it first to wake it up.</p>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script type="module" src="app.js"></script>

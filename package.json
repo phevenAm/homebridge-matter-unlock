@@ -1,0 +1,49 @@
+{
+  "name": "homebridge-matter-unlock",
+  "displayName": "Matter Unlock",
+  "version": "0.1.0",
+  "description": "Unlocks what Apple Home hides on Matter devices: IKEA scroll wheels that dim lights, clean remote buttons, and what bulbs do when the mains power comes back.",
+  "main": "index.js",
+  "license": "MIT",
+  "author": "phevenAm",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phevenAm/homebridge-matter-unlock.git"
+  },
+  "homepage": "https://github.com/phevenAm/homebridge-matter-unlock#readme",
+  "bugs": {
+    "url": "https://github.com/phevenAm/homebridge-matter-unlock/issues"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "matter",
+    "thread",
+    "ikea",
+    "bilresa",
+    "kajplats",
+    "dimmer",
+    "scroll wheel"
+  ],
+  "files": [
+    "index.js",
+    "lib",
+    "homebridge-ui",
+    "config.schema.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.js"
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24 || ^26",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "dependencies": {
+    "@homebridge/plugin-ui-utils": "^2.3.1",
+    "@matter/main": "~0.18.2"
+  },
+  "devDependencies": {
+    "homebridge": "^2.6.0"
+  }
+}

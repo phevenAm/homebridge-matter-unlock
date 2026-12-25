@@ -1,0 +1,23 @@
+{
+  "pluginAlias": "MatterUnlock",
+  "pluginType": "platform",
+  "singular": true,
+  "customUi": true,
+  "customUiPath": "./homebridge-ui",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Matter Unlock",
+        "required": true
+      },
+      "debug": {
+        "title": "Extra detail in the log",
+        "type": "boolean",
+        "default": false
+      }
+    }
+  }
+}
