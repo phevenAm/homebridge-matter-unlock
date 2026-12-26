@@ -5,7 +5,7 @@
  * Load with: node --require ./test/fakeNetwork.js, with FAKE_HOST set to 1-9 for each process.
  * fd00::N is really 127.0.1.N, and multicast goes to all nine.
  */
-const isPartOfTest = /engine.index\.js|fakeDevices\.js/.test(process.argv[1] ?? '');
+const isPartOfTest = /engine.index\.js|fakeDevices\.js|homeStandIn\.js/.test(process.argv[1] ?? '');
 if (!isPartOfTest) {
   return; // leave Homebridge's own networking alone
 }

@@ -17,13 +17,27 @@ export function remoteCard(device, lights, tools) {
 
   const card = h('article', { class: 'card', 'aria-labelledby': `device-${device.id}-name` },
     head,
+    h('p', { class: 'hint' }, whatWasFound(device, hasWheel)),
     device.controls.map((control) => channel(device, control, lights, tools)),
     h('div', { class: 'more' },
       tick({ id: `home-${device.id}`, label: 'Show its buttons in Apple Home', checked: device.showInHome, onChange: setDevice('showInHome') }),
       hasWheel && device.showInHome && tick({
         id: `turns-${device.id}`, label: 'Also show turning up and down as buttons', checked: device.showTurnsInHome, onChange: setDevice('showTurnsInHome'),
-      })));
+      }),
+      h('p', { class: 'hint' }, `Model ${device.productCode}, firmware ${device.firmware || 'unknown'}`)));
   return { card, facts };
+}
+
+const WHEEL_BUTTONS = 9;
+
+/** Says plainly which buttons are there, so it's clear whether any are missing. */
+function whatWasFound({ buttonsFound }, hasWheel) {
+  if (!hasWheel) {
+    return buttonsFound === 1 ? 'Found 1 button.' : `Found ${buttonsFound} buttons.`;
+  }
+  return buttonsFound >= WHEEL_BUTTONS
+    ? `Found all ${WHEEL_BUTTONS} buttons. Each channel has three: turn up, turn down and press.`
+    : `Found ${buttonsFound} of ${WHEEL_BUTTONS} buttons so far. Press the wheel to wake it up.`;
 }
 
 function channel(device, control, lights, { save }) {

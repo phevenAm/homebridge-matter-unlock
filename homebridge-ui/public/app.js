@@ -2,9 +2,12 @@ import { h, replaceKeepingFocus } from './dom.js';
 import { showFacts } from './deviceHeader.js';
 import { lightCard, allLightsCard } from './lightCard.js';
 import { remoteCard } from './remoteCard.js';
+import { request } from './request.js';
 
 const { homebridge } = window;
 const REFRESH_MS = 1500;
+const STATE_LIMIT_MS = 5000;
+const SAVE_LIMIT_MS = 35_000; // a little longer than the plugin's own limit
 const $ = (id) => document.getElementById(id);
 
 let drawn = {};
@@ -21,7 +24,7 @@ async function saveAll(method, list, message = 'Saved on all of them') {
   const problems = [];
   for (const params of list) {
     try {
-      await homebridge.request(`/${method}`, params);
+      await request(homebridge, `/${method}`, params, SAVE_LIMIT_MS);
     } catch (error) {
       problems.push(error.message);
     }
@@ -96,15 +99,16 @@ function drawIfChanged(section, data, build) {
   ];
 }
 
-let startedHere = false;
+let sawItStart = false;
 function drawPairing(pairing) {
   const working = pairing.status === 'working';
   $('add-button').disabled = working;
   $('add-button').textContent = working ? 'Adding…' : 'Add';
   if (working) {
+    sawItStart = true;
     showAddStatus('Looking for it. This can take a minute or so.');
-  } else if (startedHere) {
-    startedHere = false;
+  } else if (sawItStart) {
+    sawItStart = false;
     if (pairing.status === 'done') {
       $('code').value = '';
       showAddStatus(`Added ${pairing.name}.`, 'good');
@@ -126,8 +130,7 @@ $('add').addEventListener('submit', async (event) => {
   event.preventDefault();
   try {
     showAddStatus('');
-    await homebridge.request('/pair', { code: $('code').value });
-    startedHere = true;
+    await request(homebridge, '/pair', { code: $('code').value }, SAVE_LIMIT_MS);
     await refresh();
   } catch (error) {
     showAddStatus(error.message, 'bad');
@@ -137,17 +140,26 @@ $('add').addEventListener('submit', async (event) => {
 
 async function refresh() {
   try {
-    const state = await homebridge.request('/state');
+    const state = await request(homebridge, '/state', undefined, STATE_LIMIT_MS);
     if (saving === 0) {
       $('notice').hidden = true;
       $('content').hidden = false;
       draw(state);
     }
-  } catch {
-    $('content').hidden = true;
-    $('notice').hidden = false;
-    $('notice').textContent = 'Matter Unlock isn\'t running yet. Restart Homebridge, wait a minute, then open this page again.';
+  } catch (error) {
+    if (/isn't running/.test(error.message)) {
+      showNotice('Matter Unlock isn\'t running yet. Restart Homebridge, wait a minute, then open this page again.');
+    } else if ($('content').hidden) {
+      showNotice('Connecting…');
+    }
+    // Otherwise the connection dropped for a moment. Keep the page as it is and try again.
   }
+}
+
+function showNotice(text) {
+  $('content').hidden = true;
+  $('notice').hidden = false;
+  $('notice').textContent = text;
 }
 
 /** First time here: switch the plugin on, so there's nothing to type into the config. */
