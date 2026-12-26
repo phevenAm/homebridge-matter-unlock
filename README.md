@@ -13,7 +13,8 @@ Your devices stay in Apple Home. This plugin is added alongside it.
 | Device | What you get |
 | --- | --- |
 | IKEA BILRESA scroll wheel | Dimming, warmth, press and hold, buttons in Apple Home |
-| IKEA BILRESA two-button, and other Matter buttons | On, off, hold to dim, buttons in Apple Home |
+| IKEA BILRESA two-button | Press, double press, and hold to dim, for each button. Buttons in Apple Home |
+| Other Matter buttons | Whichever of those the button supports |
 | IKEA KAJPLATS and other Matter bulbs | Power-on settings, and can be controlled by a wheel |
 | Matter plugs | Power-on on or off, and can be switched by a press |
 | Hue lights | Can be controlled by a wheel, if you add the Hue Bridge with its Matter code |
@@ -45,6 +46,8 @@ Do this for each bulb and remote:
 For a remote, press a button on it first to wake it up.
 
 Then open a channel on your wheel and tick the lights it should control. Changes work straight away.
+
+On the two-button switch, tick the lights under each button. Holding button 1 makes them brighter and holding button 2 makes them dimmer, unless you change it.
 
 **Blink** makes a light flash, so you can tell which one it is.
 

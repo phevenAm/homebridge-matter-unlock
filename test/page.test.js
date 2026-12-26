@@ -32,3 +32,8 @@ test('other remotes list their buttons in order', () => {
   const found = describeControls({ vendorId: 0x117c, productId: 0x8001 }, [button(2), button(1)]);
   assert.deepEqual(found.map((c) => [c.name, c.push]), [['Button 1', 1], ['Button 2', 2]]);
 });
+
+test('IKEA\'s two-button switch always offers double press and hold, whatever it has told us so far', () => {
+  const found = describeControls({ vendorId: 0x117c, productId: 0x8001 }, [button(1), button(2)]);
+  assert.deepEqual(found.map((c) => [c.canDouble, c.canHold]), [[true, true], [true, true]]);
+});

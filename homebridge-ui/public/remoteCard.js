@@ -3,11 +3,11 @@ import { deviceHeader } from './deviceHeader.js';
 
 const TURN = [['brightness', 'Brightness'], ['warmth', 'Warm to cool'], ['none', 'Nothing']];
 const SPEED = [[2, 'Slow'], [4, 'Medium'], [8, 'Fast']];
-const PRESS = [['toggle', 'On / off'], ['on', 'Turn on'], ['off', 'Turn off'], ['none', 'Nothing']];
+const PRESS = [['toggle', 'On / off'], ['on', 'Turn on'], ['off', 'Turn off'], ['full', 'Full brightness'], ['none', 'Nothing']];
 const HOLD = [['none', 'Nothing'], ['brighter', 'Get brighter'], ['dimmer', 'Get dimmer']];
 
-/** Which channels you've opened, so they stay open when the page updates. */
-const open = new Set();
+/** What you've opened and closed, so it stays that way when the page updates. */
+const opened = new Map();
 
 export function remoteCard(device, lights, tools) {
   const { head, facts } = deviceHeader(device, tools);
@@ -64,8 +64,8 @@ function channel(device, control, lights, { save }) {
 
   const details = h('details', {
     class: 'channel',
-    open: open.has(id),
-    ontoggle: () => (details.open ? open.add(id) : open.delete(id)),
+    open: opened.get(id) ?? !isWheel, // a wheel has three long sections, so those start closed
+    ontoggle: () => opened.set(id, details.open),
   },
   h('summary', { id: `${id}-summary` }, h('strong', {}, control.name), ' ', h('span', {}, summary(lights.filter(isChosen)))),
   h('div', { class: 'channel-body' },
@@ -73,8 +73,9 @@ function channel(device, control, lights, { save }) {
     h('div', { class: 'fields' },
       isWheel && choice({ id: `${id}-turn`, label: 'Turning changes', options: TURN, value: setup.turn, onChange: (turn) => set({ turn }) }),
       isWheel && setup.turn !== 'none' && choice({ id: `${id}-step`, label: 'Speed', options: SPEED, value: setup.step, onChange: (step) => set({ step: Number(step) }) }),
-      choice({ id: `${id}-press`, label: 'Pressing', options: PRESS, value: setup.press, onChange: (press) => set({ press }) }),
-      control.canHold && choice({ id: `${id}-hold`, label: 'Holding', options: HOLD, value: setup.hold, onChange: (hold) => set({ hold }) }))));
+      choice({ id: `${id}-press`, label: 'Press', options: PRESS, value: setup.press, onChange: (press) => set({ press }) }),
+      control.canDouble && choice({ id: `${id}-double`, label: 'Double press', options: PRESS, value: setup.double, onChange: (double) => set({ double }) }),
+      control.canHold && choice({ id: `${id}-hold`, label: 'Press and hold', options: HOLD, value: setup.hold, onChange: (hold) => set({ hold }) }))));
   return details;
 }
 

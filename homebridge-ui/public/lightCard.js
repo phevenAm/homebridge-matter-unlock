@@ -1,9 +1,9 @@
 import { h, choice } from './dom.js';
 import { deviceHeader } from './deviceHeader.js';
 
-const POWER = [['on', 'Turn on'], ['off', 'Stay off'], ['same', 'Same as before']];
-const BRIGHTNESS = [['same', 'Same as before'], ...[10, 25, 50, 75, 100].map((n) => [n, `${n}%`])];
-const WARMTH = [['same', 'Same as before'], [2700, 'Warm'], [4000, 'Neutral'], [6500, 'Cool']];
+const POWER = [['on', 'Turn on'], ['off', 'Stay off'], ['same', 'As before']];
+const BRIGHTNESS = [['same', 'As before'], ...[10, 25, 50, 75, 100].map((n) => [n, `${n}%`])];
+const WARMTH = [['same', 'As before'], [2700, 'Warm'], [4000, 'Neutral'], [6500, 'Cool']];
 
 /** One device with lights in it. Usually one light, or many for something like a Hue bridge. */
 export function lightCard(device, tools) {
