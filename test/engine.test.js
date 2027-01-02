@@ -133,6 +133,32 @@ test('one turn is one button press in Apple Home, however far it went', async ()
   assert.deepEqual(buttons(), ['channel2-up:single']);
 });
 
+test('a virtual Home dimmer sets absolute brightness for its wheel channel', async () => {
+  await ask(storage, 'updateControl', {
+    deviceId: wheelId, controlId: 'channel1', changes: { lights: [{ deviceId: bulbId, endpoint: 1 }] },
+  });
+  const current = await device(wheelId);
+  const channel = current.controls[0];
+  assert.equal(channel.setup.showChannelInHome, true);
+  assert.equal(channel.channelState.available, true);
+  await ask(storage, 'setChannel', { deviceId: wheelId, controlId: 'channel1', changes: { on: true, brightness: 42 } });
+  await waitFor(async () => (await bulb.light()).level === Math.round(0.42 * 254), 'Home dimmer brightness', 5000);
+  await ask(storage, 'setChannel', { deviceId: wheelId, controlId: 'channel1', changes: { on: false } });
+  await waitFor(async () => !(await bulb.light()).on, 'Home dimmer off', 5000);
+});
+
+test('the Apple Home channel exposes colour temperature for tunable-white groups', async () => {
+  await ask(storage, 'updateControl', {
+    deviceId: wheelId, controlId: 'channel1', changes: { lights: [{ deviceId: bulbId, endpoint: 1 }] },
+  });
+  const stateBefore = (await device(wheelId)).controls[0].channelState;
+  assert.equal(stateBefore.canWarm, true);
+  await ask(storage, 'setChannel', {
+    deviceId: wheelId, controlId: 'channel1', changes: { colorTemperatureMireds: 270 },
+  });
+  await waitFor(async () => (await bulb.light()).mireds === 270, 'Home colour temperature', 5000);
+});
+
 test('channel 3 can change how warm the light is', async () => {
   await ask(storage, 'updateControl', {
     deviceId: wheelId, controlId: 'channel3', changes: { lights: [{ deviceId: bulbId, endpoint: 1 }], turn: 'warmth', step: 10 },
