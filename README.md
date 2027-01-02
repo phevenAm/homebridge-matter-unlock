@@ -3,7 +3,6 @@
 Unlocks what Apple Home hides on Matter devices, mainly IKEA ones.
 
 - **Scroll wheels dim lights.** Turn an IKEA BILRESA wheel to change brightness or warmth. All three channels work, each with its own lights.
-- **Three virtual dimmers in Apple Home.** Each wheel channel can appear as its own dimmable light, so the Home app's brightness slider and the physical wheel control the same group.
 - **Clean buttons in Apple Home.** One button for each channel, with single press, double press and hold. Not nine mystery buttons.
 - **Choose what bulbs do when the power comes back.** On, off, or same as before. Some bulbs let you pick the brightness and warmth too.
 
@@ -13,7 +12,7 @@ Your devices stay in Apple Home. This plugin is added alongside it.
 
 | Device | What you get |
 | --- | --- |
-| IKEA BILRESA scroll wheel | Dimming, warmth, press and hold, three optional virtual dimmers and channel buttons in Apple Home |
+| IKEA BILRESA scroll wheel | Dimming, warmth, press and hold, buttons and virtual channel dimmers in Apple Home |
 | IKEA BILRESA two-button | Press, double press, and hold to dim, for each button. Buttons in Apple Home |
 | Other Matter buttons | Whichever of those the button supports |
 | IKEA KAJPLATS and other Matter bulbs | Power-on settings, and can be controlled by a wheel |
@@ -46,7 +45,7 @@ Do this for each bulb and remote:
 
 For a remote, press a button on it first to wake it up.
 
-Then open a channel on your wheel and tick the lights it should control. Turn on **Show** under **Apple Home dimmer** to expose that group as a virtual dimmable light in Apple Home. Give it a room-friendly name. The Home app brightness slider and physical wheel then control the same assigned lights. If every light in the group supports adjustable white, Apple Home also gets its colour-temperature control. Changes work straight away.
+Then open a channel on your wheel and tick the lights it should control. Changes work straight away. When a channel is set to **Brightness**, a matching virtual light with a native brightness slider is also added to Apple Home. The slider controls the same assigned group as the wheel.
 
 On the two-button switch, tick the lights under each button. Holding button 1 makes them brighter and holding button 2 makes them dimmer, unless you change it.
 
@@ -57,7 +56,7 @@ On the two-button switch, tick the lights under each button. Holding button 1 ma
 - Power-on settings are saved on the bulb. They work even if Homebridge is off.
 - The wheel needs Homebridge running, because Homebridge passes the turns to the lights.
 - Your remote will be in Apple Home twice: its own nine-button version, and this one. Use this one for automations.
-- Each virtual dimmer is a Homebridge accessory, not a real bulb. It controls the lights assigned to that wheel channel. Add the assigned Matter bulbs to this plugin as well as keeping them in Apple Home, so Homebridge can control them.
+- Each BILRESA channel configured for brightness gets its own virtual dimmer in Apple Home. The dimmer and physical wheel operate the same assigned light group.
 - If your remote already has actions set in Apple Home, clear them. Otherwise both will happen.
 
 ## If something goes wrong
@@ -81,7 +80,7 @@ On the two-button switch, tick the lights under each button. Holding button 1 ma
 | Folder | What's in it |
 | --- | --- |
 | `lib/engine` | Talks Matter. Runs as its own process, so a problem here can't stop Homebridge. |
-| `lib/home` | Shows the remote and virtual channel dimmers in Apple Home, and starts the engine. |
+| `lib/home` | Shows remotes in Apple Home, and starts the engine. |
 | `homebridge-ui` | The settings page. |
 | `test` | Tests, with a pretend bulb and wheel on a pretend network. Run `npm test`. |
 

@@ -77,12 +77,8 @@ function draw({ devices, pairing }) {
 }
 
 /** Leaves out what changes by itself, so using a remote doesn't redraw the page under your finger. */
-function steady({ lastAction, battery, lights, controls, ...rest }) {
-  return {
-    ...rest,
-    controls: controls.map(({ channelState, ...control }) => control),
-    lights: lights.map(({ on, ...light }) => light),
-  };
+function steady({ lastAction, battery, lights, ...rest }) {
+  return { ...rest, lights: lights.map(({ on, ...light }) => light) };
 }
 
 function drawIfChanged(section, data, build) {

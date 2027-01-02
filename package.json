@@ -1,7 +1,7 @@
 {
   "name": "homebridge-matter-unlock",
   "displayName": "Matter Unlock",
-  "version": "0.2.0",
+  "version": "0.1.3",
   "description": "Unlocks what Apple Home hides on Matter devices: IKEA scroll wheels that dim lights, clean remote buttons, and what bulbs do when the mains power comes back.",
   "main": "index.js",
   "license": "MIT",
